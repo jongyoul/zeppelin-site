@@ -4,6 +4,9 @@
 name: Update helium.json
 
 on:
+  push:
+    branches:
+      - fix/helium-workflow-node-24
   workflow_dispatch:
   schedule:
     - cron: 0 0 * * *
@@ -24,6 +27,7 @@ jobs:
           npm i ./.github/workflows/helium
           npx helium-json create
       - name: push json
+        if: github.event_name != 'push'
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
         run: |
