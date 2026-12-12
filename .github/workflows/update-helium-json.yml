@@ -4,6 +4,7 @@
 name: Update helium.json
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: 0 0 * * *
 
